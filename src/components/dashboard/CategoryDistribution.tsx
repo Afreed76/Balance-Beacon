@@ -1,8 +1,8 @@
-
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { formatCurrency } from '@/lib/utils';
 
 interface CategoryProps {
   categoryWiseTotals: Record<string, number>;
@@ -26,7 +26,7 @@ export default function CategoryDistribution({ categoryWiseTotals, totalExpense 
           <div key={cat.name} className="space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-muted-foreground">{cat.name}</span>
-              <span className="font-bold">${cat.amount.toLocaleString()}</span>
+              <span className="font-bold">{formatCurrency(cat.amount)}</span>
             </div>
             <Progress value={(cat.amount / (totalExpense || 1)) * 100} className="h-1.5" />
           </div>

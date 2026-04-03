@@ -1,9 +1,8 @@
-
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { TrendingUp, TrendingDown, Scale, DollarSign } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { TrendingUp, TrendingDown, Scale } from 'lucide-react';
+import { cn, formatCurrency } from '@/lib/utils';
 
 interface SummaryProps {
   income: number;
@@ -54,7 +53,7 @@ export default function SummaryCards({ income, expense, balance }: SummaryProps)
           <CardContent>
             <div className="flex items-baseline space-x-1">
               <span className={cn("text-2xl font-bold font-headline tracking-tight", card.color)}>
-                ${card.value.toLocaleString()}
+                {formatCurrency(card.value)}
               </span>
             </div>
             <p className="text-xs text-muted-foreground mt-1">

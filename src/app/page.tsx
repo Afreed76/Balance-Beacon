@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useFinanceStore } from '@/hooks/use-finance-store';
@@ -12,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ArrowRight, Wallet, History, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
 
 export default function DashboardPage() {
   const { records, currentUserRole, summary } = useFinanceStore();
@@ -104,7 +104,7 @@ export default function DashboardPage() {
                       <TableCell className={`text-right font-bold ${
                         tx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'
                       }`}>
-                        {tx.type === 'income' ? '+' : '-'}${tx.amount.toLocaleString()}
+                        {tx.type === 'income' ? '+' : '-'}{formatCurrency(tx.amount)}
                       </TableCell>
                     </TableRow>
                   )) : (

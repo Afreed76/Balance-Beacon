@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from 'react';
@@ -25,6 +24,7 @@ import {
 } from '@/components/ui/table';
 import { Plus, Search, Filter, Edit2, Trash2, Calendar, FolderOpen, ArrowUpDown } from 'lucide-react';
 import { FinancialRecord } from '@/lib/types';
+import { formatCurrency } from '@/lib/utils';
 
 export default function RecordsPage() {
   const { records, currentUserRole, addRecord, updateRecord, deleteRecord } = useFinanceStore();
@@ -134,7 +134,7 @@ export default function RecordsPage() {
                     <TableCell className={`text-right font-black text-base ${
                       r.type === 'income' ? 'text-emerald-600' : 'text-rose-600'
                     }`}>
-                      {r.type === 'income' ? '+' : '-'}${r.amount.toLocaleString()}
+                      {r.type === 'income' ? '+' : '-'}{formatCurrency(r.amount)}
                     </TableCell>
                     {canEdit && (
                       <TableCell>
