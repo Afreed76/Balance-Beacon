@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-finance",
+      "description": "Abstract financial growth",
+      "imageUrl": "https://picsum.photos/seed/balance-beacon-hero/1200/400",
+      "imageHint": "finance growth"
+    },
+    {
+      "id": "avatar-admin",
+      "description": "User avatar admin",
+      "imageUrl": "https://picsum.photos/seed/admin-user/100/100",
+      "imageHint": "person profile"
+    }
+  ]
+}
